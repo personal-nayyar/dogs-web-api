@@ -322,7 +322,7 @@
                     if (endpoint.includes('/dogs')) {
                         options.body = JSON.stringify({
                             name: "Test Dog",
-                            breed: "Labrador",
+                            breed: "labrador",
                             subBreed: "Golden"
                         });
                     } else if (endpoint.includes('/breeds')) {
@@ -333,9 +333,18 @@
                 }
                 
                 const response = await fetch(API_BASE + endpoint, options);
-                const data = await response.json();
                 
-                responseArea.textContent = `Status: ${response.status}\n\n${JSON.stringify(data, null, 2)}`;
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                let data;
+                
+                if (contentType && contentType.includes('application/json')) {
+                    data = await response.json();
+                } else {
+                    data = await response.text();
+                }
+                
+                responseArea.textContent = `Status: ${response.status}\n\n${typeof data === 'object' ? JSON.stringify(data, null, 2) : data}`;
                 
                 // Update stats if this was a GET request
                 if (method === 'GET' && (endpoint === '/api/dogs' || endpoint === '/api/breeds')) {

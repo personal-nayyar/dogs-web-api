@@ -6,10 +6,6 @@ A comprehensive Spring Boot REST API for managing dog breeds and individual dogs
 
 **Start the application and visit**: `http://localhost:8080/dogs-api/`
 
-🎨 **Interactive Web Interface** - No setup required!
-📊 **Live API Dashboard** - Real-time statistics
-🧪 **One-Click Testing** - All endpoints at your fingertips
-
 ## Features
 
 - **Complete CRUD Operations**: Create, Read, Update, Delete dogs and breeds
@@ -58,7 +54,7 @@ This project follows **SOLID principles** and **clean architecture**:
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/personal-nayyar/dogs-web-api.git
    cd dogs-web-api
    ```
 
